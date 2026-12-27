@@ -15,4 +15,4 @@ spec:
               service:
                 name: bentopdf
                 port:
-                  number: 7000
+                  number: 80
