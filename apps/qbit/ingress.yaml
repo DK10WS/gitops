@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: qbit
+  namespace: qbit
+
+spec:
+  ingressClassName: traefik
+
+  rules:
+    - host: qbit.dk10.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: qbit
+                port:
+                  number: 80

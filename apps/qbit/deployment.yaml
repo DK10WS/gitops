@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qbit
+  namespace: qbit
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: qbit
+
+  template:
+    metadata:
+      labels:
+        app: qbit
+
+    spec:
+      containers:
+        - name: qbit
+          image: linuxserver/qbittorrent:latest
+          imagePullPolicy: Always
+
+          ports:
+            - name: http
+              containerPort: 8080
+
+          env:
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: TZ
+              value: Asia/Kolkata
+
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: movies
+              mountPath: /movies
+            - name: series
+              mountPath: /series
+            - name: downloads
+              mountPath: /downloads
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 15
+
+      volumes:
+        - name: config
+          hostPath:
+            path: /home/dk10pi/stuff/qbit/appdata
+            type: Directory
+
+        - name: movies
+          hostPath:
+            path: /home/dk10pi/stuff/media/movies
+            type: Directory
+
+        - name: series
+          hostPath:
+            path: /home/dk10pi/stuff/media/series
+            type: Directory
