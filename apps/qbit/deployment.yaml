@@ -41,8 +41,6 @@ spec:
               mountPath: /movies
             - name: series
               mountPath: /series
-            - name: downloads
-              mountPath: /downloads
 
           resources:
             requests:
