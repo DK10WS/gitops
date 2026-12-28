@@ -44,7 +44,6 @@ spec:
             - name: http
               containerPort: 8096
               hostPort: 8096
-              hostIP: 127.0.0.1
               protocol: TCP
 
           resources:
